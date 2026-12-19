@@ -1,0 +1,12 @@
+<resources>
+    <string name="cam_single">%1$d / 1</string>
+    <string name="cam_replace">Retake photo %1$d</string>
+    <string name="cam_optional">One optional review photo</string>
+    <string name="cam_ready">Tap ✓ to continue or take another photo</string>
+    <string name="cam_close">Close camera and keep photos</string>
+    <string name="cam_resume">Back to camera</string>
+    <string name="cam_help">Photo tips and draft options</string>
+    <string name="cam_roll">Review photos and instructions</string>
+    <string name="cam_grid">Framing grid</string>
+    <string name="cam_flash">Flash</string>
+</resources>

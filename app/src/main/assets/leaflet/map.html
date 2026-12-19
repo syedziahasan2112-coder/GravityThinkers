@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https://tile.openstreetmap.org data:">
+<style>/*CSS*/
+html,body,#map{height:254px;margin:0}#map{background:#efe9db}
+.pin{box-sizing:border-box;border-radius:50%;border:2px solid #16161d;box-shadow:2px 2px #16161d;background:#ffd50d;color:#16161d;text-align:center;font:700 17px/34px sans-serif;}
+.leaflet-control-attribution{font-size:11px}#notice{position:absolute;top:6px;right:6px;z-index:500;background:#fff9eb;color:#15151d;padding:5px;font:12px sans-serif;pointer-events:none}
+</style></head><body><div id="map"></div><span id="notice"></span>
+<script>/*JS*/
+</script><script>
+const pts=/*POINTS*/, streets=/*TILES*/, m=L.map("map",{minZoom:2,maxZoom:19,attributionControl:true,scrollWheelZoom:false});
+const note=document.getElementById('notice')
+if(pts.length)m.fitBounds(pts,{padding:[40,40],maxZoom:16});else m.setView([22.5726,88.3639],12)
+const Grid=L.GridLayer.extend({createTile(c){
+const x=document.createElement("canvas");x.width=x.height=256;const g=x.getContext('2d');
+g.strokeStyle="#c6beae";g.fillStyle="#655f55";g.font='11px sans-serif';
+for(let t=0;t<256;t+=64){g.strokeRect(t,0,64,256);g.strokeRect(0,t,256,64)}
+const p=m.unproject([c.x*256,c.y*256],c.z);g.fillText(p.lat.toFixed(4)+'°, '+p.lng.toFixed(4)+'°',6,16);return x}})
+new Grid().addTo(m);setTimeout(()=>m.invalidateSize(),100)
+note.textContent=pts.length?'Offline grid':'Kolkata · Sample centre'
+if(streets){
+ note.textContent='Loading streets…'
+ const t=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+ t.on('tileload',()=>note.textContent='');t.on('tileerror',()=>note.textContent='Streets unavailable');t.addTo(m)
+}
+pts.forEach((p,i)=>L.marker(p,{title:'Place '+(i+1),icon:L.divIcon({className:'pin',html:String(i+1),iconSize:[38,38]})}).addTo(m).on('click',()=>location.href='checkpoint://place/'+i))
+L.control.scale({imperial:false}).addTo(m)
+</script></body></html>
